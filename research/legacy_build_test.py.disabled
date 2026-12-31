@@ -1,0 +1,17 @@
+# HISTORICAL FAILED EXPERIMENT — DO NOT RUN OR FLASH.
+# Known checksums are not sufficient for safe firmware updates.
+from pathlib import Path
+import struct as s,hashlib,csv
+project=Path(__file__).resolve().parents[1]; root=project/'extracted'; out=project/'build'/'reproduced'; out.mkdir(parents=True,exist_ok=True); b=bytearray((root/'resources/HMI_BinaryDatabaseNavi.dat').read_bytes()); orig=bytes(b); rows=[]
+for p,new in [(0x15d39ec,'Версия'),(0x15d3a08,'Версия ПО'),(0x15d3de8,'Версия ГУ'),(0x15d3e08,'Версия ГУ'),(0x15d3e28,'Карты'),(0x15d3e48,'Карты'),(0x15d3e68,'ТВ ПО'),(0x15d3e84,'ТВ ПО'),(0x15d3fb8,'Macrovis'),(0x15d3fd4,'Macrovis'),(0x15d4104,'Срок обновл.'),(0x15e6b88,'О ГУ')]:
+ tag,id,n,f=s.unpack_from('<HHIH',b,p); old=b[p+10:p+n].decode('utf-16le').rstrip('\0'); data=new.encode('utf-16le')+b'\0\0'; assert tag==0x2244 and len(data)<=n-10,(new,n); b[p+10:p+n]=data.ljust(n-10,b'\0'); rows.append([hex(p+10),hex(id),old,new,n]);
+assert len(b)==len(orig); (out/'HMI_BinaryDatabaseNavi_test.dat').write_bytes(b)
+with (out/'changes.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f);w.writerow(['offset','id','original','translation','record_size']);w.writerows(rows)
+v=bytearray((project/'original'/'vupall.dat').read_bytes()); a=0x1bd0; end=0x4a91fe7; p=0x2e7372b; assert v[p+12:p+12+len(b)]==orig; v[p+12:p+12+len(b)]=b; s.pack_into('<I',v,p+8,sum(b)&0xffffffff); d=v[a:end]; s.pack_into('<I',v,0x25c,sum(d)&0xffffffff); v[0x357:0x367]=hashlib.md5(d).digest(); s.pack_into('<I',v,0,sum(v[4:a])&0xffffffff)
+q=a+15; count=0
+while q<end:
+ addr,n,c=s.unpack_from('<III',v,q)
+ if addr==0: assert q+12==end; break
+ assert sum(v[q+12:q+12+n])&0xffffffff==c; count+=1; q+=12+n
+assert v[0x357:0x367]==hashlib.md5(v[a:end]).digest(); assert s.unpack_from('<I',v,0)[0]==sum(v[4:a]); print('records',len(rows),'blocks',count,'md5',hashlib.md5(d).hexdigest()); print('changed bytes',sum(x!=y for x,y in zip(orig,b))); (out/'vupall_EXPERIMENTAL.dat').write_bytes(v)
