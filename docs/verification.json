@@ -1,0 +1,94 @@
+{
+  "size": 169484215,
+  "sha256": "e11c14505ba31a23be874f67c1281dfe34b60b5c26139621b4d48fbf72d3f194",
+  "known_input": true,
+  "checks": {
+    "header_sum32": true,
+    "image_sum32": true,
+    "image_md5": true,
+    "hmi_sum32": true
+  },
+  "ce": {
+    "base": "0x80e00000",
+    "address_span": 78624872,
+    "blocks": 286,
+    "bad_block_offsets": [],
+    "entry_point": "0x80e01000"
+  },
+  "hmi_rows": [
+    {
+      "offset": "0x15d39f6",
+      "id": "0x13ab",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3a12",
+      "id": "0x13ac",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3df2",
+      "id": "0x13c4",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3e12",
+      "id": "0x13c5",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3e32",
+      "id": "0x13c6",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3e52",
+      "id": "0x13c7",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3e72",
+      "id": "0x13c8",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3e8e",
+      "id": "0x13c9",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3fc2",
+      "id": "0x13d1",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d3fde",
+      "id": "0x13d2",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15d410e",
+      "id": "0x13d9",
+      "matches": true,
+      "translation_fits": true
+    },
+    {
+      "offset": "0x15e6b92",
+      "id": "0x1d15",
+      "matches": true,
+      "translation_fits": true
+    }
+  ],
+  "verified_checks_pass": true,
+  "note": "These limited checks do not establish safe flashing or full integrity."
+}
