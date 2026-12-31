@@ -1,0 +1,27 @@
+# Local and vendor artifacts
+/original/
+/extracted/
+/build/
+/private/
+/ghidra/
+/firmware/
+*.dat
+*.bin
+*.raw
+*.zip
+*.rar
+*.ttf
+*.exe
+*.dll
+*.hv
+*.img
+*.dump
+*.log
+*.part[0-9][0-9]
+*.jpeg
+*.jpg
+*.png
+__pycache__/
+.pytest_cache/
+.venv/
+.env
